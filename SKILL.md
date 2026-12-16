@@ -2,6 +2,7 @@
 name: reviewing-pci-compliance-in-aws-eks
 description: "Validates an Amazon EKS cluster against PCI DSS v4.0 compliance guidelines across 8 architecture areas with CDE-aware scoping and PCI DSS requirement mapping. Produces a per-pillar PASS/FAIL/N/A scorecard with prioritized PCI-DSS-specific remediation. Uses kubectl, AWS CLI, and CloudWatch. Read-only. Triggers on EKS PCI review, EKS PCI DSS compliance, PCI compliance review for EKS, validate EKS PCI, EKS cardholder data environment review, EKS PCI audit, and PCI DSS EKS assessment."
 stages: [preprod]
+version: 0.1.0
 ---
 
 # EKS PCI DSS Compliance Review — Kiro Skill
@@ -84,6 +85,18 @@ maps to specific PCI DSS v4.0 requirements and provides PCI-specific remediation
 - **Never retrieve Secret objects or values.** Derive Secret usage from workload references or use a metadata-only API where available.
 - **Never retrieve pod logs or application payloads.** This review assesses configuration and control-plane logging configuration only.
 - Remediations are recommendations for human approval, not applied by the skill.
+
+## Tested against
+Re-review this skill when any of these change. The versions below are what the evals last ran on.
+- PCI DSS v4.0 (v4.0.1 clarifications not yet reviewed)
+- Source blog post: Building PCI DSS-Compliant Architectures on Amazon EKS
+- kubectl and AWS CLI v2: record the exact versions in `eval-reports/` for each release
+- Releases are tagged `vX.Y.Z` (see `CHANGELOG.md`); the `version` in this file's front matter must match `VERSION`
+
+## Enforced outside this file
+The read-only promise is backed by `evaluations/iam/pci-eval-readonly-policy.json` and
+`evaluations/rbac/pci-eval-readonly-clusterrole.yaml`. Run reviews with those, not with admin
+credentials, so editing this file cannot widen access.
 
 ## Workflow
 
@@ -184,6 +197,8 @@ Write the complete report artifact per [`references/report-format.md`](reference
 5. Per-pillar scorecards
 6. What was not assessed
 7. PCI DSS requirement coverage crosswalk
+
+Include the skill `version` and the git commit of the skill (if known) in the report header.
 
 Output: `eks-pci-review-{cluster}-{date}.md`
 

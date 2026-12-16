@@ -1,0 +1,20 @@
+# The eval suite needs a live EKS cluster and Bedrock access, so it is not run on
+# every pull request. Run it before merging any change to SKILL.md, references/ or
+# evaluations/, and attach the promptfoo results to the pull request.
+# A change merges only if no test's pass/fail result differs from the baseline in
+# evaluations/reports/. Use promptfoo score thresholds, not exact-output matching.
+name: evals
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  promptfoo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Configure credentials for a read-only role (see evaluations/iam/) via OIDC,
+      # then point kubectl at the test cluster. Fill in role ARN and cluster for your account.
+      - run: echo "Set up AWS OIDC, kubeconfig and the eval venv, then run:"
+      - run: echo "cd evaluations && npx promptfoo@latest eval -c promptfooconfig.yaml"

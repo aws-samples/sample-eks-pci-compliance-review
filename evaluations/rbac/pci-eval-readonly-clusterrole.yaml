@@ -1,0 +1,53 @@
+# Kubernetes RBAC for the PCI review skill. Grants get/list/watch only, and no access
+# to Secrets or pod logs (pods/log), so an edit to SKILL.md cannot widen what the
+# agent is able to read. Bind it to the identity the review runs as.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pci-eval-readonly
+rules:
+  - apiGroups: [""]
+    resources:
+      - namespaces
+      - pods
+      - services
+      - serviceaccounts
+      - resourcequotas
+      - limitranges
+      - persistentvolumeclaims
+      - persistentvolumes
+      - nodes
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["daemonsets", "deployments", "statefulsets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies", "ingresses"]
+    verbs: ["get", "list"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["rolebindings", "clusterrolebindings", "roles", "clusterroles"]
+    verbs: ["get", "list"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list"]
+  - apiGroups: ["admissionregistration.k8s.io"]
+    resources: ["validatingwebhookconfigurations"]
+    verbs: ["get", "list"]
+  # Network policy, security-groups-for-pods and policy-engine CRDs
+  - apiGroups: ["networking.k8s.aws", "vpcresources.k8s.aws", "eks.amazonaws.com", "kyverno.io"]
+    resources: ["clusternetworkpolicies", "securitygrouppolicies", "clusterpolicies"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: pci-eval-readonly
+subjects:
+  # Replace with the group your review identity maps to (EKS access entry or aws-auth).
+  - kind: Group
+    name: pci-eval-readonly
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: pci-eval-readonly
+  apiGroup: rbac.authorization.k8s.io

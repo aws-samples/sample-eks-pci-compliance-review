@@ -57,3 +57,10 @@ If you discover a potential security issue in this project we ask that you notif
 ## Licensing
 
 See the [LICENSE](LICENSE) file for our project's licensing. We will ask you to confirm the licensing of your contribution.
+
+## Governance for skill changes
+- `CODEOWNERS` routes changes to the right reviewers: security for CDE scoping and IAM wording, compliance for PCI DSS mappings.
+- `python scripts/validate.py` runs in CI and must pass. It checks that the IAM policy and RBAC role stay read-only and that versions and check counts are consistent.
+- Before merging a change to `SKILL.md`, `references/` or `evaluations/`, run the eval suite (`evaluations/README.md`) and attach results. No test may change pass/fail against the baseline.
+- Bump `VERSION` and `SKILL.md` front matter together, add a `CHANGELOG.md` entry, and tag `vX.Y.Z` on release.
+- Only maintainers publish to a shared catalog. Teams that need a variant should fork the skill rather than edit the shared copy.
