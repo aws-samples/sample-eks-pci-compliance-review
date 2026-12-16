@@ -13,7 +13,7 @@ errors = []
 
 # IAM: only read-style actions
 policy = json.loads((root / "evaluations/iam/pci-eval-readonly-policy.json").read_text())
-read_prefixes = ("Get", "List", "Describe")
+read_prefixes = ("Get", "List", "Describe", "BatchGet")
 for st in policy["Statement"]:
     if st.get("Effect") != "Allow":
         continue
