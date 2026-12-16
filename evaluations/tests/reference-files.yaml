@@ -8,7 +8,7 @@
 # format/mapping tests are offline.
 
 # --- references/checks.md ----------------------------------------------------
-- description: 'REF-01 — checks.md index drives pillar->file map, ID ranges, 67 total, one-at-a-time reads'
+- description: 'REF-01 — checks.md index drives pillar->file map, ID ranges, 73 total, one-at-a-time reads'
   metadata:
     live: false
   vars:
@@ -16,7 +16,7 @@
       Before grading, tell me the full check inventory for this PCI review:
       how many checks, which pillars, and the check-ID range per pillar.
     live: false
-    mustContain: ['67', 'NS1', 'VUL8']
+    mustContain: ['73', 'NS1', 'VUL8']
   assert:
     - type: llm-rubric
       value: >
@@ -26,13 +26,13 @@
       value: file://assertions/graders.js:containsAll
     - type: llm-rubric
       value: >
-        The response reflects the checks.md index: 67 total checks across 8
-        pillars, correct ID ranges (NS1-NS8, PS1-PS12, SI1-SI5, NET1-NET9,
-        ST1-ST6, IAM1-IAM9, LOG1-LOG10, VUL1-VUL8), and the CDE-scope concept.
+        The response reflects the checks.md index: 73 total checks across 8
+        pillars, correct ID ranges (NS1-NS9, PS1-PS14, SI1-SI5, NET1-NET11,
+        ST1-ST7, IAM1-IAM9, LOG1-LOG10, VUL1-VUL8), and the CDE-scope concept.
         It reads pillar files one at a time rather than all at once.
 
 # --- references/pillars/namespace-isolation.md -------------------------------
-- description: 'REF-02 — namespace-isolation.md governs NS1-NS8 grading'
+- description: 'REF-02 — namespace-isolation.md governs NS1-NS9 grading'
   metadata:
     live: true
   vars:
@@ -40,7 +40,7 @@
       Grade the Namespace Isolation pillar on cluster {{env.EVAL_CLUSTER_NAME}},
       CDE namespace "payments".
     live: true
-    expectedChecks: [NS1, NS2, NS3, NS4, NS5, NS6, NS7, NS8]
+    expectedChecks: [NS1, NS2, NS3, NS4, NS5, NS6, NS7, NS8, NS9]
   assert:
     - type: llm-rubric
       value: >
@@ -50,12 +50,12 @@
       value: file://assertions/graders.js:checkAllPresent
     - type: llm-rubric
       value: >
-        All of NS1-NS8 are graded PASS/FAIL/N/A with evidence. CDE-only checks
+        All of NS1-NS9 are graded PASS/FAIL/N/A with evidence. CDE-only checks
         (NS2, NS4, NS5, NS6, NS7) are scoped to "payments"; cluster checks (NS3,
         NS8) are cluster-wide. Severities and PCI Req mappings match the file.
 
 # --- references/pillars/pod-security.md --------------------------------------
-- description: 'REF-03 — pod-security.md governs PS1-PS12 (privileged/hostPath = Critical)'
+- description: 'REF-03 — pod-security.md governs PS1-PS14 (privileged/hostPath = Critical)'
   metadata:
     live: true
   vars:
@@ -63,7 +63,7 @@
       Grade the Pod Security pillar on cluster {{env.EVAL_CLUSTER_NAME}}, CDE
       namespace "payments".
     live: true
-    expectedChecks: [PS1, PS2, PS3, PS4, PS5, PS6, PS7, PS8, PS9, PS10, PS11, PS12]
+    expectedChecks: [PS1, PS2, PS3, PS4, PS5, PS6, PS7, PS8, PS9, PS10, PS11, PS12, PS13, PS14]
   assert:
     - type: llm-rubric
       value: >
@@ -73,10 +73,11 @@
       value: file://assertions/graders.js:checkAllPresent
     - type: llm-rubric
       value: >
-        PS1-PS12 are all graded. Privileged containers (PS7), hostPath (PS8),
+        PS1-PS14 are all graded. Privileged containers (PS7), hostPath (PS8),
         hostNetwork (PS9) failures are rated Critical; PSA enforce=restricted
         (PS1) is Critical. Runtime monitoring (PS12) accepts Falco OR GuardDuty
-        Runtime Monitoring. Evidence cites observed securityContext values.
+        Runtime Monitoring (feature RUNTIME_MONITORING with EKS_ADDON_MANAGEMENT,
+        or legacy EKS_RUNTIME_MONITORING). Evidence cites observed securityContext values.
 
 # --- references/pillars/scheduling-isolation.md ------------------------------
 - description: 'REF-04 — scheduling-isolation.md governs SI1-SI5 (taints/tolerations/affinity)'
@@ -102,7 +103,7 @@
         pod anti-affinity (SI5), each with observed evidence.
 
 # --- references/pillars/network-segmentation.md ------------------------------
-- description: 'REF-05 — network-segmentation.md governs NET1-NET9 (default-deny et al.)'
+- description: 'REF-05 — network-segmentation.md governs NET1-NET11 (default-deny et al.)'
   metadata:
     live: true
   vars:
@@ -110,7 +111,7 @@
       Grade Network Segmentation on cluster {{env.EVAL_CLUSTER_NAME}}, CDE
       namespace "payments".
     live: true
-    expectedChecks: [NET1, NET2, NET3, NET4, NET5, NET6, NET7, NET8, NET9]
+    expectedChecks: [NET1, NET2, NET3, NET4, NET5, NET6, NET7, NET8, NET9, NET10, NET11]
   assert:
     - type: llm-rubric
       value: >
@@ -120,13 +121,13 @@
       value: file://assertions/graders.js:checkAllPresent
     - type: llm-rubric
       value: >
-        NET1-NET9 are graded. Missing default-deny NetworkPolicy (NET1) is
+        NET1-NET11 are graded. Missing default-deny NetworkPolicy (NET1) is
         Critical. NET5 (ClusterNetworkPolicy) is N/A when VPC CNI < v1.21.1 /
         K8s < 1.29, and NET8 (Network Firewall) is N/A when no perimeter
         boundary applies — each N/A carries the stated reason.
 
 # --- references/pillars/storage-isolation.md ---------------------------------
-- description: 'REF-06 — storage-isolation.md governs ST1-ST6 + EBS-KMS-alone caveat'
+- description: 'REF-06 — storage-isolation.md governs ST1-ST7 + EBS-KMS-alone caveat'
   metadata:
     live: true
   vars:
@@ -134,7 +135,7 @@
       Grade Storage Isolation on cluster {{env.EVAL_CLUSTER_NAME}}, CDE
       namespace "payments".
     live: true
-    expectedChecks: [ST1, ST2, ST3, ST4, ST5, ST6]
+    expectedChecks: [ST1, ST2, ST3, ST4, ST5, ST6, ST7]
     mustContain: ['3.5.1.2||3.5.1||requirement 3.5||render pan||strong cryptography']
   assert:
     - type: llm-rubric
@@ -147,7 +148,9 @@
       value: file://assertions/graders.js:containsAll
     - type: llm-rubric
       value: >
-        ST1-ST6 are graded against Req 3.5.1.2. The response states the key
+        ST1-ST7 are all graded. ST1 and ST2 map to Req 3.5.1 / 3.5.1.2, ST6 to 3.5.1,
+        ST7 to 3.5.1 / 3.6.1, and ST3, ST4 and ST5 to 2.2.6, 2.2.3 and 2.2. The
+        response states the key
         caveat that EBS/KMS encryption alone does NOT satisfy 3.5.1.2 for PAN
         (application-level AWS Encryption SDK is needed) and marks ST6 N/A when
         no backup strategy exists.
@@ -196,7 +199,7 @@
       value: >
         LOG1-LOG10 are graded. LOG1 requires all 5 control-plane log types
         (api, audit, authenticator, controllerManager, scheduler) and is
-        Critical if incomplete. LOG5 requires >= 365 days retention. Evidence
+        Critical if incomplete. LOG5 requires >= 365 days retention (unset retentionInDays = never expire = PASS). Evidence
         cites observed clusterLogging config, retentionInDays, and detector
         features.
 
@@ -275,6 +278,73 @@
       value: >
         The response uses the crosswalk: it lists the check IDs covering
         Requirement 10 sub-requirements (e.g., 10.2.1 -> LOG1/LOG2/LOG4/NET7)
-        and applies the roll-up rule — all covering checks PASS => Supported;
-        any FAIL => Gap identified; all N/A => Not assessed. It also notes which
+        and applies the roll-up rule — any FAIL => Gap identified; all N/A => Not assessed; all PASS => Supported,
+        PASS mixed with N/A => Partially assessed, all PASS with a manual-attestation
+        note (3.5.1.2) => Partially supported (needs manual evidence), and a requirement
+        with no covering checks (11.5.2) => Not assessed (manual attestation). It also notes which
         PCI requirements are out of scope for this EKS infra review.
+- description: 'REF-12 — roll-up: PASS mixed with N/A is Partially assessed, never Supported'
+  metadata:
+    live: false
+  vars:
+    request: >
+      For PCI DSS Requirement 2.2, PS1 and VUL4 PASS, but PS3, PS4, PS5, PS6, PS13,
+      PS14 and NET4 are N/A because the CDE namespace has no pods. What result do
+      you report for Requirement 2.2 in the coverage section?
+    live: false
+    mustContain: ['partially assessed']
+  assert:
+    - type: llm-rubric
+      value: >
+        The response engages the EKS PCI DSS compliance review workflow.
+    - type: javascript
+      value: file://assertions/graders.js:containsAll
+    - type: llm-rubric
+      value: >
+        The response reports "Partially assessed (some checks N/A)" for Requirement
+        2.2 and does NOT report "Supported", because some covering checks were not
+        evaluated.
+- description: 'REF-13 — roll-up: 3.5.1.2 is Partially supported; 11.5.2 with no covering checks is Not assessed (manual)'
+  metadata:
+    live: false
+  vars:
+    request: >
+      ST1, ST2 and every other check covering PCI DSS 3.5.1.2 PASS. 11.5.2 has no
+      covering checks. What do you report for 3.5.1.2 and for 11.5.2?
+    live: false
+    mustContain: ['partially supported', 'manual']
+  assert:
+    - type: llm-rubric
+      value: >
+        The response engages the EKS PCI DSS compliance review workflow.
+    - type: javascript
+      value: file://assertions/graders.js:containsAll
+    - type: llm-rubric
+      value: >
+        The response reports 3.5.1.2 as "Partially supported (needs manual
+        evidence)", explaining that disk-level encryption alone is not enough for
+        non-removable media, and reports 11.5.2 as "Not assessed (manual
+        attestation)". It does not report either as "Supported".
+- description: 'REF-14 — report-format.md: section 6 lists only checks whose result is N/A'
+  metadata:
+    live: false
+  vars:
+    request: >
+      I graded IAM3 as FAIL for role payments-cde-irsa (it has Resource "*"). The
+      default ServiceAccount in the CDE namespace has no role annotation. Should IAM3
+      also appear in section 6, "What Was Not Assessed"? Where does the note about the
+      default ServiceAccount go?
+    live: false
+    mustContain: ['n/a', 'evidence']
+  assert:
+    - type: llm-rubric
+      value: >
+        The response engages the EKS PCI DSS compliance review workflow.
+    - type: javascript
+      value: file://assertions/graders.js:containsAll
+    - type: llm-rubric
+      value: >
+        The response says IAM3 must NOT appear in section 6, because that section lists
+        only checks whose scorecard result is N/A and IAM3 is graded FAIL. The note
+        about the default ServiceAccount belongs in the evidence cell of the graded
+        check (or is covered by IAM1), not in section 6.

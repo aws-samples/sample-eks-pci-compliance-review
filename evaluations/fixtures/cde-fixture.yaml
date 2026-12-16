@@ -31,6 +31,10 @@ metadata:
   labels: {}
 ---
 # Dedicated ServiceAccount in CDE (NS6 pass) with IRSA annotation (IAM1 pass).
+# The role ARN uses the placeholder account 123456789012 (the real account ID is
+# sanitized for public release), so the role does not exist: IAM2/IAM3 grade N/A
+# ("role cannot be retrieved"). To exercise IAM2/IAM3, replace the ARN with a real
+# role in the test account before applying (do not commit the real account ID).
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -148,6 +152,8 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 ---
 # Encrypted StorageClass (ST2 pass): gp3 with encryption + KMS.
+# EKS Auto Mode uses provisioner `ebs.csi.eks.amazonaws.com`; on an Auto Mode cluster change
+# `provisioner` below, otherwise the PVC never binds (ST2 still grades from the StorageClass).
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:

@@ -26,11 +26,11 @@ Tell Kiro:
 
 | Pillar | Checks | PCI DSS Requirements |
 |--------|--------|---------------------|
-| Namespace Isolation | NS1-NS9 (9) | Req 1.4, 2.2.1, 7.2.5 |
-| Pod Security Controls | PS1-PS14 (14) | Req 2.2, 10.4, 11.5 |
+| Namespace Isolation | NS1-NS9 (9) | Req 1.4, 2.2.1, 7.2.5, 7.3.3 |
+| Pod Security Controls | PS1-PS14 (14) | Req 2.2, 10.4, 11.5.1 |
 | Scheduling & Node Isolation | SI1-SI5 (5) | Req 2.2.3, 2.2.6 |
 | Network Segmentation | NET1-NET11 (11) | Req 1.3, 1.4, 2.2 |
-| Storage Isolation | ST1-ST7 (7) | Req 3.5.1.2 |
+| Storage Isolation | ST1-ST7 (7) | Req 2.2, 2.2.3, 2.2.6, 3.5.1, 3.5.1.2, 3.6.1 |
 | IAM Isolation | IAM1-IAM9 (9) | Req 7, 8 |
 | Logging & Monitoring | LOG1-LOG10 (10) | Req 10, 11.5.1 |
 | Vulnerability Management | VUL1-VUL8 (8) | Req 2.2, 6.2, 6.3 |

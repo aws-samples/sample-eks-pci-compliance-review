@@ -52,7 +52,7 @@ maps to specific PCI DSS v4.0 requirements and provides PCI-specific remediation
 
 ### kubectl access
 - `kubectl get` / `kubectl describe` on: namespaces, pods, daemonsets, services, networkpolicies,
-  clusternetworkpolicies, rolebindings, clusterrolebindings, serviceaccounts, resourcequotas,
+  clusternetworkpolicies, ingresses, securitygrouppolicies (both CRD groups), rolebindings, clusterrolebindings, serviceaccounts, resourcequotas,
   limitranges, persistentvolumeclaims, persistentvolumes, storageclasses, nodes,
   validatingwebhookconfigurations, and installed policy custom resources such as Kyverno
   `clusterpolicies`
@@ -63,8 +63,8 @@ maps to specific PCI DSS v4.0 requirements and provides PCI-specific remediation
 
 ### AWS CLI access (read-only)
 - `eks describe-cluster`, `eks list-access-entries`, `eks list-associated-access-policies`,
-  `eks list-addons`, `eks describe-addon`
-- `ec2 describe-volumes`, `ec2 describe-flow-logs`, `ec2 describe-vpc-endpoints`
+  `eks list-addons`, `eks describe-addon`, `eks list-pod-identity-associations`
+- `ec2 describe-volumes`, `ec2 describe-flow-logs`, `ec2 describe-vpc-endpoints`, `ec2 describe-route-tables`
 - `iam list-role-policies`, `iam get-role-policy`, `iam list-attached-role-policies`, `iam get-policy`,
   `iam get-policy-version`, `iam list-mfa-devices`, `iam list-access-keys`
 - `ecr describe-repositories`, `inspector2 list-coverage`, `inspector2 list-findings`
@@ -75,7 +75,7 @@ maps to specific PCI DSS v4.0 requirements and provides PCI-specific remediation
 - `cloudtrail describe-trails`, `cloudtrail get-trail-status`
 - `network-firewall list-firewalls`, `network-firewall describe-firewall`
 - `backup list-backup-vaults`, `backup describe-backup-vault`
-- `accessanalyzer list-findings`
+- `accessanalyzer list-analyzers`, `accessanalyzer list-findings-v2`
 
 ## Production safety
 
@@ -120,7 +120,7 @@ Confirm which pillars to grade:
 
 Run lightweight commands to confirm connectivity:
 ```bash
-kubectl version --short
+kubectl version
 kubectl get nodes
 kubectl auth can-i get pods --all-namespaces
 ```

@@ -11,6 +11,9 @@
         "eks:ListAssociatedAccessPolicies",
         "eks:DescribeAccessEntry",
         "eks:ListNodegroups",
+        "eks:ListAddons",
+        "eks:DescribeAddon",
+        "eks:ListPodIdentityAssociations",
         "eks:DescribeNodegroup"
       ],
       "Resource": "*"
@@ -24,6 +27,7 @@
         "ec2:DescribeVpcEndpoints",
         "ec2:DescribeVpcs",
         "ec2:DescribeSubnets",
+        "ec2:DescribeRouteTables",
         "ec2:DescribeSecurityGroups",
         "ec2:DescribeInstances"
       ],
@@ -133,7 +137,8 @@
       "Effect": "Allow",
       "Action": [
         "access-analyzer:ListAnalyzers",
-        "access-analyzer:ListFindings"
+        "access-analyzer:ListFindings",
+        "access-analyzer:ListFindingsV2"
       ],
       "Resource": "*"
     },

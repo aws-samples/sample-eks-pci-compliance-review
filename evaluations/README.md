@@ -22,7 +22,7 @@ evaluations/
 ├── tests/
 │   ├── selection.yaml         # SEL-*: routing (positive + near-miss)
 │   ├── workflow.yaml          # WF-*:  one E2E per operation/branch/decision point
-│   └── reference-files.yaml   # REF-*: one E2E per reference file (11)
+│   └── reference-files.yaml   # REF-*: one E2E per reference file (REF-01..11) + roll-up cases (REF-12, 13)
 └── reports/
     └── evaluation-report.md   # baseline evidence + required report fields
 ```
@@ -38,7 +38,8 @@ evaluations/
   CDE namespaces) and the read-only / no-secrets safety guarantees.
 - **Reference files (`REF-*`)** — one end-to-end test per reference file so each
   file earns its place: the check index, all 8 pillar files, the report format,
-  and the PCI DSS crosswalk.
+  and the PCI DSS crosswalk. REF-12 and REF-13 cover the crosswalk roll-up rule
+  (PASS mixed with N/A, and requirements that need manual evidence).
 
 See `coverage-matrix.md` for the exact requirement → test-ID mapping.
 
