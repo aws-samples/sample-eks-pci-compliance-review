@@ -1,0 +1,23 @@
+# Changes under these paths need approval from the listed owners.
+# Replace @gpmattoo with real team handles (for example @org/security-reviewers)
+# before relying on this file; one owner per area is the intent.
+
+# Default owner
+*                                       @gpmattoo
+
+# Skill behavior: CDE scoping, access list, production-safety rules
+/SKILL.md                               @gpmattoo
+
+# IAM grading and CDE scoping wording (security reviewer)
+/references/pillars/iam-isolation.md    @gpmattoo
+/references/checks.md                   @gpmattoo
+
+# PCI DSS requirement mapping (compliance lead)
+/references/pci-dss-mapping.md          @gpmattoo
+/references/report-format.md            @gpmattoo
+
+# Read-only boundary: IAM policy, RBAC role, validation script and CI
+/evaluations/iam/                       @gpmattoo
+/evaluations/rbac/                      @gpmattoo
+/scripts/                               @gpmattoo
+/.github/                               @gpmattoo

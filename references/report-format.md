@@ -22,6 +22,7 @@ Every FAIL finding carries one of four descriptive tiers:
 **CDE Namespaces:** {list of CDE namespaces}
 **Pillars Graded:** {list of pillars}
 **Review Date:** {UTC timestamp}
+**Skill Version:** {version from SKILL.md front matter} (commit {git SHA, or "unknown"})
 
 ## 1. Executive Summary
 - 2-4 sentences: overall PCI readiness posture, biggest gaps, headline numbers
